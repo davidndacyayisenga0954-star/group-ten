@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card Checker</title>
+</head>
+<body>
+
+    <h2>ID Card Eligibility Checker</h2>
+
+    <label>Enter your age:</label><br>
+    <input id="age" type="number" placeholder="Enter your age"><br><br>
+
+    <button id="tell">CHECK FOR ME </button>
+
+    <h2 id="response"></h2>
+
+    <script>
+
+        const tellButton = document.getElementById("tell");
+
+        function tell() {
+
+            let age = Number(document.getElementById("age").value);
+            let result;
+
+            if (age >= 16) {
+                result = "GO GET THE ID NOW";
+            }
+            else {
+                result = "YOU ARE YOUNG";
+            }
+
+            document.getElementById("response").innerHTML = result;
+
+        }
+
+        tellButton.addEventListener("click", tell);
+
+    </script>
+
+</body>
+</html>

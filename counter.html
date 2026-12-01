@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My counter home work</title>
+
+    <style>
+        body{
+            
+        background-color: rgb(99, 148, 195);
+        font-family: sans-serif;
+        text-align: center;
+        padding-top: 40px;
+
+        }
+
+        button{
+        background-color: rgb(31, 147, 13);
+        border-radius: 20px;
+
+
+        }
+        .counterdisplay{
+            background-color: rgb(75, 243, 84);
+            border-radius: 25px;
+        }
+    </style>
+
+</head>
+<body>
+    <h1><u>THIS IS MY COUNTER</u></h1>
+    <h4>click the <b>buttons</b> below to <b>increase</b> or <b>decrease</b> the number</h4> 
+    <div class="counterdisplay">
+        <h5 id="current-count" style="font-size: 10rem; margin: 10px 0px; color: cyan;">-----</h5>
+        </div>  
+
+
+
+
+         <!-- this is the button for inceereasing the number that i currently have on the screen -->
+    <button id="add" onclick="increaseCountnumber()"><em>INCREASE</em> ⤴️</button>
+
+
+
+    <!-- this is the buuton for deceereasing the number that i currently have on the screen -->
+    <button id="subtract" onclick="decreaseCountnumber()"><em>DECREASE</em> ⤵️</button>
+
+    <script>
+ 
+        //  to set the number to zero 
+        let count = 0;
+
+        // to make the increase button work
+        function increaseCountnumber() {
+
+            count = count + 1;
+
+            document.getElementById("current-count").innerHTML = count;
+        }
+        
+        // to mek the button for decrease work with js
+        function decreaseCountnumber() {
+
+            count = count - 1;
+
+            document.getElementById("current-count").innerHTML = count;
+
+        }
+
+
+
+    </script>
+</body>
+</html>
