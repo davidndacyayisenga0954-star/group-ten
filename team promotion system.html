@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>WELCOME TO THE TEAM PROMOTION PLATFORM</h1>
+<label>Enter the current division</label><br>
+<input type="number" id="currentdivision" required><br>
+<label for>Enter the number of you wins</label><br>
+<input type="number" id="wins" required><br>
+<label for>Enter your marks</label><br>
+<input type="number" id="marks" required><br>
+
+  
+<button id="tell">TELL THE RESULT</button>
+
+<h2 id="response"></h2>
+    
+    <script>
+         const tell = document.getElementById("tell");
+
+        function tell(){
+            let wins = Number(document.getElementById('wins').value);
+            let currentdivision = Number(document.getElementById('currentdivsion').value);
+            let marks = Number(document.getElementById('marks').value);
+            let response = document.getElementById('response');
+            
+            
+
+        if(wins>=15 && marks>=60){
+             result = "You are promted to the next division";
+        }
+         else{
+            result = "Your wins are insufficient, You repeate the division" ;
+        }
+
+          document.getElementById("response").innerHTML = result;
+    
+    }
+     tell.addEventListener("click", tell);
+
+    </script>
+</body>
+</html>
