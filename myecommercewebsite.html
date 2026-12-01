@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget E-Commerce | Smart Gadgets, Better Life</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7faf8;
+            color: #17232c;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .page-width {
+            width: min(1180px, 94%);
+            margin: auto;
+        }
+
+        /* Header */
+        header {
+            background: #f0f8f0;
+            border-bottom: 1px solid #dce9dd;
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 245px;
+        }
+
+        .brand img {
+            width: 58px;
+            height: 52px;
+            object-fit: contain;
+        }
+
+        .brand h2 {
+            color: #17232c;
+            font-size: 21px;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .brand h2 span,
+        .footer-brand h3 span {
+            color: #159447;
+        }
+
+        .brand p {
+            margin-top: 4px;
+            color: #52645a;
+            font-size: 11px;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            padding: 11px 17px;
+            border-radius: 7px;
+            color: #24332a;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #159447;
+            color: white;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .header-icon {
+            position: relative;
+            color: #17232c;
+            font-size: 21px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -9px;
+            right: -10px;
+            width: 17px;
+            height: 17px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #159447;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .login-button {
+            padding: 10px 17px;
+            border: 0;
+            border-radius: 7px;
+            background: #159447;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Hero banner */
+        .hero {
+            position: relative;
+            margin: 18px auto 28px;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #eaf2ff;
+            box-shadow: 0 5px 18px rgba(27, 64, 45, 0.08);
+        }
+
+        .hero-banner {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .shop-button {
+            position: absolute;
+            left: 3.1%;
+            top: 68%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 145px;
+            padding: 12px 19px;
+            border: 0;
+            border-radius: 7px;
+            background: #159447;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(21, 148, 71, 0.2);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .shop-button:hover,
+        .login-button:hover,
+        .add-button:hover,
+        .view-button:hover {
+            background: #08783a;
+        }
+
+        .shop-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Products */
+        .products-section {
+            padding: 5px 0 36px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            padding-left: 13px;
+            border-left: 5px solid #159447;
+            font-size: 22px;
+        }
+
+        .view-button {
+            padding: 9px 15px;
+            border: 0;
+            border-radius: 6px;
+            background: #159447;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            padding: 13px 12px 12px;
+            border: 1px solid #e4eae5;
+            border-radius: 9px;
+            background: white;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(25, 55, 35, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 20px rgba(777, 215, 999, 9);
+        }
+
+        .product-image {
+            height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 9px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 120px;
+            object-fit: contain;
+        }
+
+        .product-card h3 {
+            min-height: 30px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .price {
+            margin-bottom: 10px;
+            color: #12f5c0;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .price del {
+            margin-left: 5px;
+            color: #8b9690;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .add-button {
+            width: 100%;
+            padding: 9px 7px;
+            border: 0;
+            border-radius: 6px;
+            background: #159447;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .add-button i {
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #192e3c;
+            color: white;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr 1.15fr 0.9fr;
+            gap: 25px;
+            padding: 25px 0;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand .brand-icon {
+            color: #28c66b;
+            font-size: 34px;
+        }
+
+        .footer-brand h3 {
+            font-size: 16px;
+        }
+
+        .footer-brand p {
+            margin-top: 4px;
+            color: #cbd5d0;
+            font-size: 10px;
+            font-style: italic;
+        }
+
+        .footer-column {
+            padding-left: 22px;
+            border-left: 1px solid #52616a;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 10px;
+            color: #38d978;
+            font-size: 13px;
+        }
+
+        .footer-column a,
+        .footer-column p {
+            display: block;
+            margin: 7px 0;
+            color: #e1e8e4;
+            font-size: 11px;
+        }
+
+        .footer-column a:hover {
+            color: #38d978;
+        }
+
+        .socials {
+            display: flex;
+            gap: 9px;
+        }
+
+        .socials a {
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #f5f8f6;
+            color: #14232b;
+            font-size: 13px;
+        }
+
+        .copyright {
+            padding: 9px 12px;
+            background: #159447;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        /* Tablet layout */
+        @media (max-width: 850px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 14px 0;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .footer-main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .shop-button {
+                top: 67%;
+                min-width: 125px;
+                padding: 9px 13px;
+                font-size: 12px;
+            }
+        }
+
+        /* Phone layout */
+        @media (max-width: 560px) {
+            .brand {
+                min-width: 0;
+            }
+
+            .brand img {
+                width: 45px;
+                height: 43px;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 2px;
+            }
+
+            nav a {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .hero {
+                margin-top: 12px;
+            }
+
+            .shop-button {
+                left: 3%;
+                top: 68%;
+                min-width: 0;
+                padding: 6px 9px;
+                gap: 5px;
+                border-radius: 5px;
+                font-size: 9px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .product-card {
+                padding: 10px 8px;
+            }
+
+            .product-image {
+                height: 20px;
+            }
+
+            .product-image img {
+                max-height: 100px;
+            }
+
+            .section-heading h2 {
+                font-size: 18px;
+            }
+
+            .view-button {
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px 7px;
+            }
+
+            .footer-column {
+                padding-left: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="home">
+        <div class="navbar page-width">
+
+            <a href="#home" class="brand">
+                <img src="e-commerce.png" alt="Gadget E-Commerce logo">
+                <div>
+                    <h2>Gadget <span>E-Commerce</span></h2>
+                    <p>Smart Gadgets, Better Life</p>
+                </div>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="#home" class="active">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#services">SERVICE</a>
+                <a href="#login">LOGIN</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#login" class="header-icon" aria-label="Account">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+                <a href="#products" class="header-icon" aria-label="Shopping cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="page-width">
+
+        <section class="hero" aria-label="Featured gadgets">
+            <img class="hero-banner" src="new banner.png" alt="Gadget E-Commerce banner featuring a laptop, smartphone, earbuds and headphones">
+
+            <form action="#products" method="get">
+                <button class="shop-button" type="submit">
+                    Shop Now <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+        </section>
+        
+
+        <section class="products-section" id="products">
+
+            <div class="section-heading">
+                <h2>Our Selling Products</h2>
+                <a href="#products" class="view-button">
+                    View All Products <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="Laptop.png" alt="HP Laptop 15.6 inch">
+                    </div>
+                    <h3>HP Laptop 15.6"</h3>
+                    <p class="price">$750 <del>$850</del></p>
+                    <button class="add-button" type="button">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="sumsang a55.jpg" alt="Samsung Galaxy A55">
+                    </div>
+                    <h3>Samsung Galaxy A55</h3>
+                    <p class="price">$450 <del>$500</del></p>
+                    <button class="add-button" type="button">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="airpods.jpg" alt="AirPods Pro">
+                    </div>
+                    <h3>AirPods Pro</h3>
+                    <p class="price">$250 <del>$300</del></p>
+                    <button class="add-button" type="button">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="smartwatch.jpg" alt="Smart Watch S9">
+                    </div>
+                    <h3>Smart Watch S9</h3>
+                    <p class="price">$120 <del>$150</del></p>
+                    <button class="add-button" type="button">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="bluetooth.jpg" alt="Bluetooth Headphones">
+                    </div>
+                    <h3>Bluetooth Headphones</h3>
+                    <p class="price">$90 <del>$120</del></p>
+                    <button class="add-button" type="button">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact">
+        <div class="footer-main page-width">
+
+            <div class="footer-brand">
+                <i class="fa-solid fa-cart-shopping brand-icon"></i>
+                <div>
+                    <h3>Gadget <span>E-Commerce</span></h3>
+                    <p>Smart Gadgets, Better Life</p>
+                </div>
+            </div>
+
+            <div class="footer-column" id="about">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Service</a>
+                <a href="#login">Login</a>
+            </div>
+
+            <div class="footer-column" id="services">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-phone"></i> &nbsp; +250 788 123 456</p>
+                <p><i class="fa-solid fa-envelope"></i> &nbsp; info@gadgetecom.rw</p>
+                <p><i class="fa-solid fa-location-dot"></i> &nbsp; Kigali, Rwanda</p>
+            </div>
+
+            <div class="footer-column" id="login">
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#contact" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#contact" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Gadget E-Commerce. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
